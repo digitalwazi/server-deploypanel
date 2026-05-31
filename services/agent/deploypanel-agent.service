@@ -1,0 +1,16 @@
+[Unit]
+Description=DeployPanel Server Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/deploypanel/agent.env
+ExecStart=/usr/local/bin/deploypanel-agent
+Restart=always
+RestartSec=5
+User=root
+Group=root
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+{
+  "name": "deploypanel",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace apps/panel run dev",
+    "build": "npm --workspace apps/panel run build",
+    "lint": "npm --workspace apps/panel run lint",
+    "agent:build": "cd services/agent && go build ./cmd/deploypanel-agent",
+    "release": "bash scripts/build-release.sh",
+    "release:sign": "node scripts/sign-release.mjs"
+  }
+}
